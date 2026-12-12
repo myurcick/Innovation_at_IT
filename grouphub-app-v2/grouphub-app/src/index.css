@@ -1,0 +1,70 @@
+/* =========================================
+   Дизайн-токени. Тема задається атрибутом data-theme на <html>
+   (виставляється inline-скриптом в index.html і ThemeProvider).
+   Темна — типова; світла — перевизначає ті самі змінні.
+========================================= */
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --bg-card: rgba(28, 28, 30, 0.8);
+  --bg-elevated: #1c1c1e;
+  --bg-hover: #2c2c2e;
+  --border-color: #38383a;
+  --border-strong: #48484a;
+
+  --text: #ffffff;
+  --text-muted: #8e8e93;
+
+  --accent-blue: #0a84ff;
+  --accent-blue-hover: #409cff;
+  --accent-blue-bg: rgba(10, 132, 255, 0.15);
+  --on-accent: #ffffff;
+
+  --accent-red: #ff453a;
+  --accent-red-bg: rgba(255, 69, 58, 0.1);
+  --accent-red-border: rgba(255, 69, 58, 0.25);
+  --accent-orange: #ff9f0a;
+  --accent-orange-bg: rgba(255, 159, 10, 0.1);
+  --accent-orange-border: rgba(255, 159, 10, 0.25);
+
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f2f2f7;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-elevated: #ffffff;
+  --bg-hover: #efeff4;
+  --border-color: #d1d1d6;
+  --border-strong: #aeaeb2;
+
+  --text: #1c1c1e;
+  --text-muted: #6c6c70;
+
+  --accent-blue: #0071e3;
+  --accent-blue-hover: #0077ed;
+  --accent-blue-bg: rgba(0, 113, 227, 0.1);
+  --on-accent: #ffffff;
+
+  --accent-red: #d70015;
+  --accent-red-bg: rgba(215, 0, 21, 0.07);
+  --accent-red-border: rgba(215, 0, 21, 0.25);
+  --accent-orange: #b25000;
+  --accent-orange-bg: rgba(255, 149, 0, 0.12);
+  --accent-orange-border: rgba(178, 80, 0, 0.3);
+
+  --overlay: rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.18);
+}
+
+html {
+  font-size: 16px;
+}
+
+#root {
+  min-height: 100svh;
+}

@@ -1,0 +1,26 @@
+.header, .navbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+  height: calc(56px + var(--safe-top)); padding: var(--safe-top) 16px 0;
+  background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 0.5px 0 var(--sep);
+}
+.header-group { font-size: 17px; font-weight: 600; line-height: 1.15; }
+.header-sub { font-size: 12px; color: var(--label-2); line-height: 1.1; }
+.navbar { justify-content: center; }
+.navbar-title { font-weight: 600; }
+.navbar-back { position: absolute; left: 8px; display: flex; align-items: center; gap: 2px; padding: 8px; color: var(--blue); }
+.avatar { flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 600; background: linear-gradient(160deg, #64a8ff, #5e5ce6); }
+button.avatar { transition: transform 0.12s ease-out; }
+button.avatar:active { transform: scale(0.92); }
+.screen { max-width: 640px; margin: 0 auto; padding: 8px 16px calc(40px + var(--safe-bottom)); }
+.segmented { display: flex; padding: 2px; border-radius: 9px; background: var(--fill); margin: 8px 0 4px; }
+.segmented button { flex: 1; padding: 6px 4px; border-radius: 7px; font-size: 13px; font-weight: 500; transition: background 0.25s var(--spring); }
+.segmented button[aria-pressed='true'] { background: #636366; font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); }
+.profile-head { display: flex; flex-direction: column; align-items: center; padding: 24px 0 8px; }
+.profile-head h1 { margin-top: 12px; font-size: 26px; letter-spacing: -0.03em; }
+.profile-head p { color: var(--label-2); }
+.login { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 400px; margin: 0 auto; padding: 24px; }
+.login h1 { text-align: center; font-size: 30px; letter-spacing: -0.03em; }
+.login p { text-align: center; color: var(--label-2); margin: 6px 0 28px; }
+.login .group { margin-bottom: 16px; }
+.login .link { display: block; width: 100%; margin-top: 16px; color: var(--blue); text-align: center; }

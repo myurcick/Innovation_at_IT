@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. БАЗОВІ НАЛАШТУВАННЯ ТА СКИДАННЯ
+========================================= */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  font-family: 'Inter', -apple-system, sans-serif; 
+}
+
+html, body, #root { 
+  background-color: #000000; 
+  color: #ffffff; 
+  min-height: 100vh; 
+  width: 100%;
+  overflow-x: hidden; 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   2. КАРКАС САЙТУ (Layout)
+========================================= */
+.app-wrapper { 
+  display: flex; 
+  flex-direction: column; 
+  min-height: 100vh; 
+}
+
+/* Хедер (шапка) */
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 24px 48px; 
+  background-color: #1C1C1E; 
+  border-bottom: 1px solid #2C2C2E; 
+}
+
+.header-left { 
+  display: flex; 
+  align-items: center; 
+  gap: 16px; 
+}
+
+.avatar { 
+  width: 56px; 
+  height: 56px; 
+  border-radius: 50%; 
+  background: linear-gradient(135deg, #0A84FF, #5E5CE6); 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  font-weight: 700; 
+  font-size: 20px; 
+  cursor: pointer; 
+  transition: transform 0.2s; 
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3); 
+}
+.avatar:hover { transform: scale(1.05); }
+
+.brand h1 { font-size: 24px; font-weight: 800; margin-bottom: 2px; }
+.brand p { color: #8E8E93; font-size: 14px; font-weight: 500; }
+
+.header-right { 
+  display: flex; 
+  align-items: center; 
+  min-width: 48px; 
+  justify-content: flex-end; 
+}
+
+/* Маленький плюс у хедері */
+.small-plus { 
+  background: #2C2C2E; 
+  color: #0A84FF; 
+  border: none; 
+  width: 48px; 
+  height: 48px; 
+  border-radius: 50%; 
+  font-size: 32px; 
+  cursor: pointer; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  transition: 0.2s; 
+}
+.small-plus:hover { background: #3A3A3C; transform: scale(1.05); }
+
+/* Основна область, де лежать віджети */
+.main-content { 
+  flex: 1; 
+  padding: 48px; 
+  max-width: 1600px; 
+  margin: 0 auto; 
+  width: 100%; 
+}
+
+/* =========================================
+   3. КОНСТРУКТОР ТА ВЕЛИКИЙ ПЛЮС
+========================================= */
+.empty-dashboard { 
+  height: 65vh; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+}
+
+.big-plus { 
+  width: 120px; 
+  height: 120px; 
+  border-radius: 50%; 
+  border: 2px dashed #3A3A3C; 
+  background: transparent; 
+  color: #0A84FF; 
+  font-size: 60px; 
+  cursor: pointer; 
+  transition: 0.3s; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+}
+.big-plus:hover { 
+  border-color: #0A84FF; 
+  background: rgba(10, 132, 255, 0.1); 
+  transform: scale(1.05); 
+  box-shadow: 0 0 40px rgba(10, 132, 255, 0.1); 
+}
+
+/* Сітка для карток */
+.widget-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+  gap: 24px; 
+  align-items: start; 
+}
+
+/* =========================================
+   4. КАРТКИ ВІДЖЕТІВ
+========================================= */
+.widget-card { 
+  background: #1C1C1E; 
+  border-radius: 24px; 
+  padding: 32px; 
+  border: 1px solid #2C2C2E; 
+  display: flex; 
+  flex-direction: column; 
+  min-height: 260px; 
+  resize: both; 
+  overflow: hidden; 
+  position: relative; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+}
+
+.widget-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 24px; 
+}
+
+.widget-title { 
+  font-size: 15px; 
+  font-weight: 600; 
+  color: #8E8E93; 
+  text-transform: uppercase; 
+  letter-spacing: 0.5px; 
+}
+
+.drag-handle { 
+  cursor: grab; 
+  color: #48484A; 
+  font-size: 24px; 
+  line-height: 1; 
+}
+
+.live-badge { 
+  color: #FF453A; 
+  font-size: 13px; 
+  font-weight: 700; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  text-transform: uppercase; 
+}
+
+.live-dot { 
+  width: 10px; 
+  height: 10px; 
+  background-color: #FF453A; 
+  border-radius: 50%; 
+  animation: pulse 2s infinite; 
+}
+
+@keyframes pulse { 
+  0% { opacity: 1; } 
+  50% { opacity: 0.3; } 
+  100% { opacity: 1; } 
+}
+
+/* =========================================
+   5. ВНУТРІШНІ ЕЛЕМЕНТІ ВІДЖЕТІВ
+========================================= */
+.btn-primary { 
+  background: #0A84FF; 
+  color: white; 
+  border: none; 
+  border-radius: 14px; 
+  padding: 18px; 
+  font-size: 18px; 
+  font-weight: 600; 
+  width: 100%; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  display: inline-block; 
+  text-align: center; 
+}
+.btn-primary:hover { background: #007AFF; }
+
+.btn-secondary { 
+  background: #1C1C1E; 
+  color: #0A84FF; 
+  border: 1px solid #2C2C2E; 
+  border-radius: 14px; 
+  padding: 18px; 
+  font-size: 18px; 
+  font-weight: 600; 
+  width: 100%; 
+  cursor: pointer; 
+  transition: 0.2s;
+}
+.btn-secondary:hover { background: #2C2C2E; }
+
+.input-ios { 
+  background: #1C1C1E; 
+  border: 1px solid #2C2C2E; 
+  color: white; 
+  border-radius: 14px; 
+  padding: 18px; 
+  width: 100%; 
+  font-size: 18px; 
+  margin-bottom: 16px; 
+  outline: none; 
+}
+.input-ios:focus { border-color: #0A84FF; }
+
+.ios-select { 
+  background: #2C2C2E; 
+  color: white; 
+  border: none; 
+  padding: 10px 16px; 
+  border-radius: 8px; 
+  font-size: 15px; 
+  outline: none; 
+  cursor: pointer; 
+  font-weight: 500; 
+}
+
+/* Списки розкладу та дедлайнів */
+.schedule-item { 
+  display: flex; 
+  justify-content: space-between; 
+  padding: 16px 0; 
+  border-bottom: 1px solid #2C2C2E; 
+  font-size: 18px; 
+}
+.schedule-time { color: #8E8E93; font-weight: 600; }
+
+.deadline-item { 
+  background: #2C2C2E; 
+  padding: 20px; 
+  border-radius: 16px; 
+  margin-bottom: 16px; 
+}
+.deadline-item.urgent { 
+  background: rgba(255, 69, 58, 0.1); 
+  border: 1px solid rgba(255, 69, 58, 0.2); 
+}
+
+.resource-item { 
+  padding: 20px; 
+  background: #2C2C2E; 
+  border-radius: 12px; 
+  margin-bottom: 16px; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  font-size: 18px; 
+}
+.resource-item:hover { background: #3A3A3C; }
+
+/* =========================================
+   6. МОДАЛЬНЕ ВІКНО (ВИБІР ВІДЖЕТІВ)
+========================================= */
+.modal-overlay { 
+  position: fixed; 
+  inset: 0; 
+  background: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(8px); 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  z-index: 1000; 
+}
+
+.modal-content { 
+  background: #1C1C1E; 
+  width: 100%; 
+  max-width: 480px; 
+  border-radius: 24px; 
+  padding: 32px; 
+  border: 1px solid #2C2C2E; 
+  box-shadow: 0 24px 48px rgba(0,0,0,0.5); 
+}
+
+.modal-item { 
+  padding: 20px; 
+  border-bottom: 1px solid #2C2C2E; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  font-size: 18px; 
+  font-weight: 500; 
+  cursor: pointer; 
+  border-radius: 12px; 
+  transition: 0.2s; 
+}
+.modal-item:hover { background: #2C2C2E; }
+.modal-item.added { opacity: 0.5; pointer-events: none; }

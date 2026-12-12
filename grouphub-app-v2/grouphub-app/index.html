@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GroupHub — дашборд групи</title>
+    <meta name="description" content="GroupHub: розклад, дедлайни та матеріали вашої групи в одному місці." />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GroupHub" />
+
+    <!-- Застосовуємо збережену тему ДО першого рендера, щоб не було «спалаху» -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('grouphub:theme');
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+          if (t === 'light') {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F2F2F7');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Для роботи GroupHub потрібен увімкнений JavaScript.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
