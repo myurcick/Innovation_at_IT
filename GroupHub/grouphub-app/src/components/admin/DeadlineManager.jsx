@@ -7,10 +7,12 @@ import { toISO } from '../../utils/dates'
 const empty = () => ({ title: '', subject: '', due: toISO(new Date()) })
 
 export default function DeadlineManager() {
-  const { deadlines, add, remove } = useGroupData()
+  const { deadlines, add, remove, isLoading } = useGroupData()
   const [form, setForm] = useState(empty)
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
-  const save = () => { add('deadlines', form); setForm(empty()) }
+  const save = async () => {
+    if (await add('deadlines', form)) setForm(empty())
+  }
 
   return (
     <>
@@ -20,7 +22,7 @@ export default function DeadlineManager() {
         <FormRow label="Предмет"><input className="input" value={form.subject} onChange={set('subject')} placeholder="Назва" /></FormRow>
         <FormRow label="Здати до"><input className="input" type="date" value={form.due} onChange={set('due')} /></FormRow>
       </div>
-      <button className="btn btn--small" disabled={!form.title.trim()} onClick={save}>Опублікувати дедлайн</button>
+      <button className="btn btn--small" disabled={isLoading || !form.title.trim()} onClick={save}>Опублікувати дедлайн</button>
       <ItemList
         title="Активні дедлайни"
         items={[...deadlines].sort((a, b) => a.due.localeCompare(b.due))}

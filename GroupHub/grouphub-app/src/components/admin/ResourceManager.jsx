@@ -6,10 +6,12 @@ import { useGroupData } from '../../data/GroupDataContext'
 const empty = () => ({ category: 'templates', title: '', format: 'PDF', url: '' })
 
 export default function ResourceManager() {
-  const { resources, add, remove } = useGroupData()
+  const { resources, add, remove, isLoading } = useGroupData()
   const [form, setForm] = useState(empty)
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
-  const save = () => { add('resources', form); setForm(empty()) }
+  const save = async () => {
+    if (await add('resources', form)) setForm(empty())
+  }
 
   return (
     <>
@@ -24,7 +26,7 @@ export default function ResourceManager() {
         <FormRow label="Формат"><input className="input" value={form.format} onChange={set('format')} placeholder="PDF, Word…" /></FormRow>
         <FormRow label="Посилання"><input className="input" type="url" value={form.url} onChange={set('url')} placeholder="https://" /></FormRow>
       </div>
-      <button className="btn btn--small" disabled={!form.title.trim()} onClick={save}>Додати матеріал</button>
+      <button className="btn btn--small" disabled={isLoading || !form.title.trim()} onClick={save}>Додати матеріал</button>
       <ItemList
         title="Матеріали групи"
         items={resources}

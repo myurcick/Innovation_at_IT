@@ -1,4 +1,4 @@
-import { addDays, toHHMM, toISO } from '../utils/dates'
+import { addDays, toHHMM, toISO } from '../utils/dates.js'
 
 // Демо-дані: перші пари прив'язані до поточного часу, щоб віджети одразу були «живими».
 export function createSeed() {

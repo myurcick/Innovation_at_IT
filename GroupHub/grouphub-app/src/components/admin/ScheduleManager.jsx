@@ -8,10 +8,12 @@ import { sortLessons } from '../../utils/lessons'
 const empty = () => ({ subject: '', type: 'Лекція', date: toISO(new Date()), start: '09:00', end: '10:20', teacher: '', link: '' })
 
 export default function ScheduleManager() {
-  const { schedule, add, remove } = useGroupData()
+  const { schedule, add, remove, isLoading } = useGroupData()
   const [form, setForm] = useState(empty)
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
-  const save = () => { add('schedule', form); setForm(empty()) }
+  const save = async () => {
+    if (await add('schedule', form)) setForm(empty())
+  }
 
   return (
     <>
@@ -29,7 +31,7 @@ export default function ScheduleManager() {
         <FormRow label="Викладач"><input className="input" value={form.teacher} onChange={set('teacher')} placeholder="Прізвище І.П." /></FormRow>
         <FormRow label="Посилання"><input className="input" type="url" value={form.link} onChange={set('link')} placeholder="Zoom / Teams" /></FormRow>
       </div>
-      <button className="btn btn--small" disabled={!form.subject.trim() || form.end <= form.start} onClick={save}>Додати пару</button>
+      <button className="btn btn--small" disabled={isLoading || !form.subject.trim() || form.end <= form.start} onClick={save}>Додати пару</button>
       <ItemList
         title="У розкладі"
         items={sortLessons(schedule)}

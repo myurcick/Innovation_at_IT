@@ -1,29 +1,72 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { createSeed } from './mockData'
 
-const KEY = 'grouphub.data.v1'
+const EMPTY_DATA = { schedule: [], deadlines: [], resources: [] }
 const GroupDataContext = createContext(null)
 
-const load = () => {
-  try { return JSON.parse(localStorage.getItem(KEY)) || createSeed() } catch { return createSeed() }
+async function request(path, options) {
+  const response = await fetch(path, options)
+  const payload = await response.json()
+  if (!response.ok) throw new Error(payload.error || `Request failed (${response.status})`)
+  return payload
 }
 
-// Дані групи, які веде староста: розклад, дедлайни, матеріали.
 export function GroupDataProvider({ children }) {
-  const [data, setData] = useState(load)
-
+  const [data, setData] = useState(EMPTY_DATA)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(data)) } catch { /* сховище недоступне */ }
-  }, [data])
+    let active = true
+    request('/api/group-data')
+      .then((result) => {
+        if (active) setData(result)
+      })
+      .catch((cause) => {
+        if (active) setError(cause.message)
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+    return () => { active = false }
+  }, [])
 
-  const add = useCallback((kind, item) =>
-    setData((d) => ({ ...d, [kind]: [...d[kind], { ...item, id: crypto.randomUUID() }] })), [])
-  const remove = useCallback((kind, id) =>
-    setData((d) => ({ ...d, [kind]: d[kind].filter((i) => i.id !== id) })), [])
+  const add = useCallback(async (kind, item) => {
+    if (isLoading) return null
+    try {
+      setError('')
+      const result = await request(`/api/group-data/${kind}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item),
+      })
+      setData((current) => ({ ...current, [kind]: [...current[kind], result.item] }))
+      return result.item
+    } catch (cause) {
+      setError(cause.message)
+      return null
+    }
+  }, [isLoading])
 
-  const value = useMemo(() => ({ ...data, add, remove }), [data, add, remove])
-  return <GroupDataContext.Provider value={value}>{children}</GroupDataContext.Provider>
+  const remove = useCallback(async (kind, id) => {
+    if (isLoading) return false
+    try {
+      setError('')
+      await request(`/api/group-data/${kind}/${encodeURIComponent(id)}`, { method: 'DELETE' })
+      setData((current) => ({ ...current, [kind]: current[kind].filter((item) => item.id !== id) }))
+      return true
+    } catch (cause) {
+      setError(cause.message)
+      return false
+    }
+  }, [isLoading])
+
+  const value = useMemo(() => ({ ...data, add, remove, isLoading }), [data, add, remove, isLoading])
+  return (
+    <GroupDataContext.Provider value={value}>
+      {error && <div className="api-alert" role="alert">{error}</div>}
+      {children}
+    </GroupDataContext.Provider>
+  )
 }
 
 export const useGroupData = () => useContext(GroupDataContext)
